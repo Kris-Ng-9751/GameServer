@@ -104,3 +104,8 @@
 ## 三人麻将：同步台麻手游风
 - mahjong3.html 引入 mj-landscape.css（横屏牌桌）、新增 mj-landscape3.css（无北家、头像 fixed 到角落、17 张手牌按 17.6 张算牌宽）、mj-faces.css/js（矢量牌面）。
 - mj-landscape.css 的头像卡选择器泛化为 `:is(.dc-cell, .seat) > .seat-label`，四人/三人共用。
+
+## 手机版（mobile.html）：同步台麻手游风
+- 引入 mj-landscape.css（横屏牌桌）、新增 mj-landscape-m.css、mj-faces.css/js（矢量牌面）。
+- mj-landscape.css 的顶栏高度改为变量 `--TB`（默认 34px；手机版无顶栏，设为 0）。
+- mj-landscape-m.css：头像 fixed 定位到四角；操作按钮固定右下（盖掉手机版 static 规则）；手牌居中并为选中上浮留白；☰ 菜单挪到右侧中部，下拉改为固定在屏幕右侧、可滚动。

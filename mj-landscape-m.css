@@ -1,0 +1,25 @@
+/* mj-landscape-m.css — 手机版（mobile.html）补充：头像仍在座位内，用 fixed 定位到四角 */
+@media (orientation: landscape) and (max-height: 560px) {
+  :root { --TB: 0px; }
+  .seat > .seat-label { position: fixed !important; }
+  .seat-west  > .seat-label { left: 12px !important; right: auto !important; top: 10px !important; bottom: auto !important; }
+  .seat-east  > .seat-label { right: 12px !important; left: auto !important; top: 10px !important; bottom: auto !important; }
+  .seat-south > .seat-label { left: 12px !important; right: auto !important; bottom: 8px !important; top: auto !important; }
+  .seat-north > .seat-label { left: calc(50% + 5 * (var(--dw) + 1px) + 14px) !important; right: auto !important; top: 10px !important; bottom: auto !important; }
+}
+
+/* 手机版自带的行内样式权重更高，这里用更高权重的选择器盖回去 */
+@media (orientation: landscape) and (max-height: 560px) {
+  /* 操作按钮固定在右下，不再占手牌行的位置 */
+  body.is-mobile .seat-south #action-bar {
+    position: fixed !important; right: 58px !important; bottom: calc(var(--ph) + 8px) !important; left: auto !important;
+    flex-direction: row !important; flex-wrap: wrap !important; justify-content: flex-end !important; width: auto !important; max-width: 300px !important; gap: 6px !important; padding: 0 !important;
+  }
+  body.is-mobile .seat-south #action-bar .btn-action { width: auto !important; height: 36px !important; min-height: 0 !important; padding: 0 14px !important; }
+  /* 手牌可横向滚动，但选中牌上浮不被裁掉；整排居中 */
+  body.is-mobile .hand-player { padding-top: calc(var(--ph) * 0.45) !important; margin-top: calc(var(--ph) * -0.45) !important; padding-right: 0 !important; justify-content: center !important; }
+  /* ☰ 菜单挪到右侧中部，别盖住东家头像 */
+  body.is-mobile .mobile-float-controls { top: calc(var(--H) * 0.5) !important; right: 8px !important; padding: 3px 6px !important; }
+  body.is-mobile .game-menu-dropdown { position: fixed !important; right: 64px !important; top: 8px !important; bottom: auto !important; left: auto !important; max-height: calc(100dvh - 16px) !important; overflow-y: auto !important; }
+  body.is-mobile .mobile-float-controls { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; transform: none !important; filter: none !important; }
+}
