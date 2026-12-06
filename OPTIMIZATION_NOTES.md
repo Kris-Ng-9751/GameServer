@@ -115,3 +115,7 @@
 - **竖屏**：新增 mj-portrait.css，纵向十字牌桌——北家在上、南家在下、西/东在两侧、金边圆盘居中；每家牌河 6 列 × 4 排（西/东 4 列 × 6 排）；手牌一行铺满底部；顶栏隐藏中间标题与音量条。尺寸以 390 宽为基准（`--u = --A / 390`，`--A = min(屏宽, 可用高度 × 0.54)`，矮屏整体缩小）。
 - 两个文件均由 `tools/gen-mj-responsive.py` 从 mj-landscape.css 自动生成（竖屏末尾的位置覆盖是脚本里的手写模板）。改了 mj-landscape.css 的牌桌/牌河/头像/手牌样式后，运行 `python3 tools/gen-mj-responsive.py` 重新生成。
 - 三人麻将（mahjong3.html）与手机版（mobile.html）的电脑版/竖屏仍是旧样式，未改。
+
+## 选牌抖动修复
+- 原因：手牌悬停时用 `translate` 上浮（约 10px + 0.16×牌高）。鼠标停在牌下缘附近时，牌浮起后鼠标已在牌外 → 取消悬停 → 牌落回 → 重新悬停，循环抖动（实测每 50ms 在两个位置来回跳）。新牌面 `.tile.mjf` 的 `overflow:hidden` 还会裁掉任何延伸出去的感应区。
+- 修复（mj-faces.css）：手牌 `overflow: visible`，并给 `.hand-player .tile::after` 加一块向下延伸 `max(28px, 0.4×牌高)` 的透明感应区，牌浮起后鼠标仍在牌上。四人/三人/手机版共用。
