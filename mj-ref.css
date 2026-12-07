@@ -21,8 +21,22 @@
   }
   .discard-center .dc-north .discard-row-h { top: calc(var(--ref-cy) - var(--ref-c) / 2 - 8 * var(--u) - var(--ref-rh)); left: calc(50% - var(--ref-rw) / 2); right: auto; bottom: auto; }
   .discard-center .south-discard-row       { top: calc(var(--ref-cy) + var(--ref-c) / 2 + 8 * var(--u)); left: calc(50% - var(--ref-rw) / 2); right: auto; bottom: auto; }
-  .discard-center .dc-west .discard-row-v  { left: calc(50% - var(--ref-c) / 2 - 8 * var(--u) - var(--ref-rw)); top: calc(var(--ref-cy) - var(--ref-rh) / 2); right: auto; bottom: auto; }
-  .discard-center .dc-east .discard-row-v  { left: calc(50% + var(--ref-c) / 2 + 8 * var(--u)); top: calc(var(--ref-cy) - var(--ref-rh) / 2); right: auto; bottom: auto; }
+  /* 左右两家：牌横放（转 90°），竖着一列 7 张、共 3 列；西家牌顶朝右、东家牌顶朝左 */
+  .discard-center .dc-west .discard-row-v, .discard-center .dc-east .discard-row-v {
+    width: calc(3 * (var(--dh) + var(--u))) !important; height: calc(7 * (var(--dw) + var(--u))) !important;
+    flex-direction: column !important; right: auto; bottom: auto;
+    top: calc(var(--ref-cy) - 3.5 * (var(--dw) + var(--u)));
+  }
+  .discard-center .dc-west .discard-row-v { left: calc(50% - var(--ref-rw) / 2 - 8 * var(--u) - 3 * (var(--dh) + var(--u))); flex-wrap: wrap !important; }
+  .discard-center .dc-east .discard-row-v { left: calc(50% + var(--ref-rw) / 2 + 8 * var(--u)); flex-direction: column-reverse !important; flex-wrap: wrap-reverse !important; }
+  /* 旋转后的牌占位 = 高×宽：用边距把占位换成 dh 宽 × dw 高 */
+  .discard-center .dc-west .discard-row-v .tile.discarded, .discard-center .dc-east .discard-row-v .tile.discarded,
+  .seat-west .melds-row .tile, .seat-east .melds-row .tile {
+    margin: calc((var(--dw) - var(--dh)) / 2) calc((var(--dh) - var(--dw)) / 2) !important;
+  }
+  .discard-center .dc-west .discard-row-v .tile.discarded, .seat-west .melds-row .tile { rotate: 90deg; }
+  .discard-center .dc-east .discard-row-v .tile.discarded, .seat-east .melds-row .tile { rotate: -90deg; }
+  .seat-west .melds-row .meld, .seat-east .melds-row .meld { flex-direction: column !important; }
   .dc-cell > .seat-label.lbl-north { left: calc(50% + var(--ref-rw) / 2 + 14 * var(--u)) !important; }
 
   /* 中央方牌 */
