@@ -1,0 +1,86 @@
+/* mj-ref.css — 四人麻将「参考图版」主题层（最后加载，只改外观与牌河位置，不动规则/DOM id）。
+   参考：手游四人麻将——明亮翠绿毛毡 + 深青外框；象牙白厚牌（牌厚为翠绿）；圆形头像 + 金圈 + 金色分数；
+   中央一块小方牌「余 N 张」；四家牌河围着它排成「十字」，每家 7 张一排、最多 3 排。
+   --u（= 有效牌桌高度/330）在三种屏幕里都有定义：横屏在本文件里统一，竖屏沿用 mj-portrait.css。 */
+
+/* ═══ 横屏（电脑 + 手机）统一尺寸：有效高度 --H 同时受窗口宽度限制，十字牌河不会互相压 ═══ */
+@media (orientation: landscape) {
+  :root {
+    --H: min(calc(100dvh - var(--TB)), calc(100vw / 2.1));
+    --u: calc(var(--H) / 330);
+    --vo: calc((100dvh - var(--TB) - var(--H)) / 2);
+    --dw: calc(var(--H) * 0.044);  --dh: calc(var(--dw) * 1.34);
+    --ref-cy: calc(var(--vo) + var(--H) * 0.455);      /* 中央方牌圆心 */
+    --ref-c: calc(var(--H) * 0.17);                    /* 中央方牌边长 */
+    --ref-rw: calc(7 * (var(--dw) + var(--u)));        /* 牌河宽：7 张一排 */
+    --ref-rh: calc(3 * (var(--dh) + var(--u)));        /* 牌河高：3 排 */
+  }
+  .discard-center .discard-row {
+    width: var(--ref-rw) !important; height: var(--ref-rh) !important;
+    flex-direction: row !important; flex-wrap: wrap !important; align-content: flex-start !important;
+  }
+  .discard-center .dc-north .discard-row-h { top: calc(var(--ref-cy) - var(--ref-c) / 2 - 8 * var(--u) - var(--ref-rh)); left: calc(50% - var(--ref-rw) / 2); right: auto; bottom: auto; }
+  .discard-center .south-discard-row       { top: calc(var(--ref-cy) + var(--ref-c) / 2 + 8 * var(--u)); left: calc(50% - var(--ref-rw) / 2); right: auto; bottom: auto; }
+  .discard-center .dc-west .discard-row-v  { left: calc(50% - var(--ref-c) / 2 - 8 * var(--u) - var(--ref-rw)); top: calc(var(--ref-cy) - var(--ref-rh) / 2); right: auto; bottom: auto; }
+  .discard-center .dc-east .discard-row-v  { left: calc(50% + var(--ref-c) / 2 + 8 * var(--u)); top: calc(var(--ref-cy) - var(--ref-rh) / 2); right: auto; bottom: auto; }
+  .dc-cell > .seat-label.lbl-north { left: calc(50% + var(--ref-rw) / 2 + 14 * var(--u)) !important; }
+
+  /* 中央方牌 */
+  .turn-compass, #turn-compass {
+    left: calc(50% - var(--ref-c) / 2) !important; top: calc(var(--ref-cy) - var(--ref-c) / 2) !important;
+    width: var(--ref-c) !important; height: var(--ref-c) !important;
+  }
+}
+
+/* ═══ 三种屏幕共用的外观 ═══ */
+
+/* 毛毡：明亮翠绿 + 深青外框 */
+.table {
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 48%, rgba(255,255,255,.10), transparent 72%),
+    radial-gradient(ellipse 120% 130% at 50% 45%, #38a770 0%, #258a5b 50%, #17683f 100%) !important;
+  box-shadow: inset 0 0 0 calc(5 * var(--u)) #0f4f49, inset 0 0 0 calc(7 * var(--u)) #3fc28c, inset 0 0 0 calc(10 * var(--u)) #0a3a36, inset 0 0 calc(30 * var(--u)) rgba(0,0,0,.35) !important;
+}
+.table::after { background: radial-gradient(ellipse 100% 100% at 50% 50%, transparent 70%, rgba(0,0,0,.22) 100%) !important; }
+
+/* 牌：象牙白牌面，牌厚是翠绿 */
+.tile:not(.back) {
+  background: linear-gradient(180deg, #fffef8, #efe9d3) !important;
+  box-shadow: inset 0 calc(1 * var(--u)) 0 #fff, 0 calc(2 * var(--u)) 0 #46b985, 0 calc(4 * var(--u)) 0 #1f7b55, 0 calc(6 * var(--u)) calc(6 * var(--u)) rgba(0,0,0,.4) !important;
+}
+.discard-center .tile.discarded:not(.back) {
+  box-shadow: inset 0 calc(1 * var(--u)) 0 #fff, 0 calc(1 * var(--u)) 0 #46b985, 0 calc(2 * var(--u)) 0 #1f7b55, 0 calc(3 * var(--u)) calc(3 * var(--u)) rgba(0,0,0,.4) !important;
+}
+.tile.back {
+  background: linear-gradient(180deg, #46b985, #2a9467) !important;
+  box-shadow: inset 0 0 0 calc(1 * var(--u)) rgba(255,255,255,.5), 0 calc(1 * var(--u)) 0 #176b47, 0 calc(2 * var(--u)) calc(3 * var(--u)) rgba(0,0,0,.4) !important;
+}
+.tile.flower:not(.back) {
+  background: linear-gradient(180deg, #fffdf2, #f6ecd2) !important;
+  box-shadow: inset 0 0 0 calc(1.5 * var(--u)) #d6a73c, 0 calc(2 * var(--u)) 0 #46b985, 0 calc(4 * var(--u)) 0 #1f7b55, 0 calc(6 * var(--u)) calc(6 * var(--u)) rgba(0,0,0,.4) !important;
+}
+
+/* 头像：圆形 + 金圈；分数是金色文字，不再是药丸 */
+:is(.dc-cell, .seat) > .seat-label .game-avatar {
+  border-radius: 50% !important; border: calc(3 * var(--u)) solid #f2cd62 !important;
+  background: radial-gradient(circle at 35% 30%, #4a8f7f, #1a4a3f) !important;
+  box-shadow: 0 0 0 calc(1 * var(--u)) #7a5a12, 0 calc(3 * var(--u)) calc(8 * var(--u)) rgba(0,0,0,.5) !important;
+}
+:is(.dc-cell, .seat) > .seat-label .seat-score {
+  background: none !important; border: 0 !important; padding: 0 !important; gap: 0 !important;
+  color: #ffe27a !important; font-weight: 800 !important; text-shadow: 0 calc(1 * var(--u)) calc(2 * var(--u)) rgba(0,0,0,.75) !important;
+}
+:is(.dc-cell, .seat) > .seat-label .seat-score::before { display: none !important; }
+
+/* 中央方牌：深青底 + 金边，显示「余 N 張」 */
+.turn-compass, #turn-compass {
+  border-radius: calc(14 * var(--u)) !important;
+  background: linear-gradient(150deg, #1d8366, #0b4a3a) !important;
+  box-shadow: inset 0 0 0 calc(2.5 * var(--u)) #e5c25a, inset 0 0 0 calc(5 * var(--u)) #0a3a2e, 0 calc(3 * var(--u)) calc(8 * var(--u)) rgba(0,0,0,.4) !important;
+}
+.tc-wall { flex-direction: row !important; gap: calc(3 * var(--u)); align-items: baseline !important; justify-content: center !important; padding: 0 !important; }
+.tc-wall-label { font-size: 0 !important; letter-spacing: 0 !important; }
+.tc-wall::before { content: "余"; font-size: calc(8 * var(--u)); color: #cdeee0; }
+.tc-wall::after  { content: "張"; font-size: calc(8 * var(--u)); color: #cdeee0; }
+.tc-wall-count { font-size: calc(var(--H, 330px) * 0.046) !important; color: #fff !important; }
+.tc-arrow { color: rgba(255,255,255,.28) !important; }
