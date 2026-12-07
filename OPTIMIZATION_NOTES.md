@@ -131,3 +131,7 @@
 - `mj-ref.css` 现在只含外观（毛毡/牌/头像/方牌）；横屏布局拆到 `mj-ref-land.css`（四人麻将，电脑+手机横屏）。
 - 三人麻将、mobile.html 的电脑版还是旧布局，所以它们加载 `mj-ref-land-phone.css`（同内容，仅 max-height:560px 手机横屏生效；由 `tools/gen-mj-ref-phone.sh` 从 mj-ref-land.css 生成，改完 land 请重新运行）。两页另有 `<style>:root{--u:1.2px}</style>` 作为外观里 `--u` 的兜底。
 - 北家花牌：移到牌墙右端同一排（最多 4 张一排，多了折行）。
+
+## 三人麻将 / mobile.html 电脑版也换成参考图版
+- 两页现在加载 `mj-desktop.css` + `mj-ref-land.css`（和四人麻将同一套横屏布局，手机/电脑通用）；`mj-landscape3.css`、`mj-landscape-m.css` 的媒体查询放宽为所有横屏，px 改成 `--u`。
+- 删除上一轮临时的 `mj-ref-land-phone.css` 和 `tools/gen-mj-ref-phone.sh`（不再需要）；两页保留 `:root{--u:1.2px}` 作为非横屏时外观的兜底。
