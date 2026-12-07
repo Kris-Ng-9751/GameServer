@@ -1,5 +1,4 @@
-/* mj-ref-land.css — 参考图版「横屏牌桌布局」（电脑 + 手机）。由 mj-ref.css 拆出；mahjong4.html 加载。
-   mj-ref-land-phone.css 是同内容仅限手机横屏（max-height:560px）的版本，由 tools/gen-mj-ref-phone.sh 生成，供三人麻将 / mobile.html 使用，改本文件后请重新生成。 */
+/* mj-ref-land.css — 参考图版「横屏牌桌布局」（电脑 + 手机横屏）。四人麻将、三人麻将、mobile.html 共用，放在 mj-ref.css 之后加载。 */
 /* ═══ 横屏（电脑 + 手机）统一尺寸：有效高度 --H 同时受窗口宽度限制，十字牌河不会互相压 ═══ */
 @media (orientation: landscape) {
   :root {
