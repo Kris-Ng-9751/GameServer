@@ -3,49 +3,6 @@
    中央一块小方牌「余 N 张」；四家牌河围着它排成「十字」，每家 7 张一排、最多 3 排。
    --u（= 有效牌桌高度/330）在三种屏幕里都有定义：横屏在本文件里统一，竖屏沿用 mj-portrait.css。 */
 
-/* ═══ 横屏（电脑 + 手机）统一尺寸：有效高度 --H 同时受窗口宽度限制，十字牌河不会互相压 ═══ */
-@media (orientation: landscape) {
-  :root {
-    --H: min(calc(100dvh - var(--TB)), calc(100vw / 2.1));
-    --u: calc(var(--H) / 330);
-    --vo: calc((100dvh - var(--TB) - var(--H)) / 2);
-    --dw: calc(var(--H) * 0.044);  --dh: calc(var(--dw) * 1.34);
-    --ref-cy: calc(var(--vo) + var(--H) * 0.455);      /* 中央方牌圆心 */
-    --ref-c: calc(var(--H) * 0.17);                    /* 中央方牌边长 */
-    --ref-rw: calc(7 * (var(--dw) + var(--u)));        /* 牌河宽：7 张一排 */
-    --ref-rh: calc(3 * (var(--dh) + var(--u)));        /* 牌河高：3 排 */
-  }
-  .discard-center .discard-row {
-    width: var(--ref-rw) !important; height: var(--ref-rh) !important;
-    flex-direction: row !important; flex-wrap: wrap !important; align-content: flex-start !important;
-  }
-  .discard-center .dc-north .discard-row-h { top: calc(var(--ref-cy) - var(--ref-c) / 2 - 8 * var(--u) - var(--ref-rh)); left: calc(50% - var(--ref-rw) / 2); right: auto; bottom: auto; }
-  .discard-center .south-discard-row       { top: calc(var(--ref-cy) + var(--ref-c) / 2 + 8 * var(--u)); left: calc(50% - var(--ref-rw) / 2); right: auto; bottom: auto; }
-  /* 左右两家：牌横放（转 90°），竖着一列 7 张、共 3 列；西家牌顶朝右、东家牌顶朝左 */
-  .discard-center .dc-west .discard-row-v, .discard-center .dc-east .discard-row-v {
-    width: calc(3 * (var(--dh) + var(--u))) !important; height: calc(7 * (var(--dw) + var(--u))) !important;
-    flex-direction: column !important; right: auto; bottom: auto;
-    top: calc(var(--ref-cy) - 3.5 * (var(--dw) + var(--u)));
-  }
-  .discard-center .dc-west .discard-row-v { left: calc(50% - var(--ref-rw) / 2 - 8 * var(--u) - 3 * (var(--dh) + var(--u))); flex-wrap: wrap !important; }
-  .discard-center .dc-east .discard-row-v { left: calc(50% + var(--ref-rw) / 2 + 8 * var(--u)); flex-direction: column-reverse !important; flex-wrap: wrap-reverse !important; }
-  /* 旋转后的牌占位 = 高×宽：用边距把占位换成 dh 宽 × dw 高 */
-  .discard-center .dc-west .discard-row-v .tile.discarded, .discard-center .dc-east .discard-row-v .tile.discarded,
-  .seat-west .melds-row .tile, .seat-east .melds-row .tile {
-    margin: calc((var(--dw) - var(--dh)) / 2) calc((var(--dh) - var(--dw)) / 2) !important;
-  }
-  .discard-center .dc-west .discard-row-v .tile.discarded, .seat-west .melds-row .tile { rotate: 90deg; }
-  .discard-center .dc-east .discard-row-v .tile.discarded, .seat-east .melds-row .tile { rotate: -90deg; }
-  .seat-west .melds-row .meld, .seat-east .melds-row .meld { flex-direction: column !important; }
-  .dc-cell > .seat-label.lbl-north { left: calc(50% + var(--ref-rw) / 2 + 14 * var(--u)) !important; }
-
-  /* 中央方牌 */
-  .turn-compass, #turn-compass {
-    left: calc(50% - var(--ref-c) / 2) !important; top: calc(var(--ref-cy) - var(--ref-c) / 2) !important;
-    width: var(--ref-c) !important; height: var(--ref-c) !important;
-  }
-}
-
 /* ═══ 三种屏幕共用的外观 ═══ */
 
 /* 毛毡：明亮翠绿 + 深青外框 */
