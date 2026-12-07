@@ -35,6 +35,18 @@
   .seat-west .melds-row .meld, .seat-east .melds-row .meld { flex-direction: column !important; }
   .dc-cell > .seat-label.lbl-north { left: calc(50% + var(--ref-rw) / 2 + 14 * var(--u)) !important; }
 
+  /* 左右两家花牌：和碰/杠一样转 90° 竖排（每列最多 4 张，多了折到下一列） */
+  :is(.seat-west, .seat-east) :is(.flowers, .flowers-col, .flowers-row) {
+    flex-direction: column !important; flex-wrap: wrap !important; align-content: flex-start !important; justify-content: flex-start !important;
+    max-width: none !important; max-height: calc(4 * (var(--sw) + var(--u))) !important; width: auto !important;
+  }
+  :is(.seat-west, .seat-east) .flowers-row:has(.flowers) { max-height: none !important; }
+  :is(.seat-west, .seat-east) .flowers .tile, :is(.seat-west, .seat-east) .flowers-col .tile, :is(.seat-west, .seat-east) .flowers-row .tile {
+    margin: calc((var(--sw) - var(--sh)) / 2) calc((var(--sh) - var(--sw)) / 2) !important;
+  }
+  .seat-west :is(.flowers, .flowers-col, .flowers-row) .tile { rotate: 90deg; }
+  .seat-east :is(.flowers, .flowers-col, .flowers-row) .tile { rotate: -90deg; }
+
   /* 北家花牌：放在牌墙右端同一排（最多 4 张一排，多了折到下一行） */
   .seat-north { flex-direction: row !important; align-items: flex-start !important; gap: calc(8 * var(--u)); }
   .seat-north .flowers-row { margin: 0 !important; }

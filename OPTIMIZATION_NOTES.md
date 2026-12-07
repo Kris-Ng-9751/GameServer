@@ -135,3 +135,6 @@
 ## 三人麻将 / mobile.html 电脑版也换成参考图版
 - 两页现在加载 `mj-desktop.css` + `mj-ref-land.css`（和四人麻将同一套横屏布局，手机/电脑通用）；`mj-landscape3.css`、`mj-landscape-m.css` 的媒体查询放宽为所有横屏，px 改成 `--u`。
 - 删除上一轮临时的 `mj-ref-land-phone.css` 和 `tools/gen-mj-ref-phone.sh`（不再需要）；两页保留 `:root{--u:1.2px}` 作为非横屏时外观的兜底。
+
+## 左右两家花牌与碰/杠同向
+- `mj-ref-land.css`：西/东家花牌同样转 ±90° 竖排（每列最多 4 张，多了折到下一列），与碰/杠牌方向一致；北家在牌墙右端同一排，玩家自己的花牌不变。
